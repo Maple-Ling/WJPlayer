@@ -1,101 +1,118 @@
 # WJPlayer（无界影视）
 
-[![Android ARM64](https://github.com/Maple-Ling/WJPlayer/actions/workflows/android.yml/badge.svg)](https://github.com/Maple-Ling/WJPlayer/actions/workflows/android.yml)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-![Version: 1.0.0](https://img.shields.io/badge/version-1.0.0-blue)
+**WJPlayer** 是「无界影视」的客户端品牌，一个多服务器影视聚合播放器，支持 **Emby** / **飞牛 fnOS** / **Plex** / **Jellyfin** 多协议，跨服务器聚合检索与无缝切换。
 
-**WJPlayer** 是“无界影视”的代码品牌，一个仅面向 **64 位 ARM Android 手机**的 Flutter 媒体客户端/播放器，兼容 **Emby** 与 **飞牛 fnOS** 双协议，支持跨服务器聚合检索与无缝切换。
+> 本仓库仅用于**发布安装包与项目说明**，不含源代码。
 
-##页面截图
+---
 
+## 下载
 
-![Screenshot-1](https://i.postimg.cc/NFp0xyjX/Screenshot-2026-08-07-17-17-35-07-b38d774aa1bb7770ed6f2d83069c95e3.jpg)
-![Screenshot-2](https://i.postimg.cc/QNbVDzJN/Screenshot-2026-08-07-17-17-39-77-b38d774aa1bb7770ed6f2d83069c95e3.jpg)
-![Screenshot-3](https://i.postimg.cc/c1m6WzBH/Screenshot-2026-08-07-17-17-50-51-b38d774aa1bb7770ed6f2d83069c95e3.jpg)
-![Screenshot-4](https://i.postimg.cc/hvpG0JtM/Screenshot-2026-08-07-17-17-57-32-b38d774aa1bb7770ed6f2d83069c95e3.jpg)
-![Screenshot-5](https://i.postimg.cc/6qYQh7pc/Screenshot-2026-08-07-17-18-04-05-b38d774aa1bb7770ed6f2d83069c95e3.jpg)
-![Screenshot-6](https://i.postimg.cc/6qYQh7pH/Screenshot-2026-08-07-17-18-24-56-b38d774aa1bb7770ed6f2d83069c95e3.jpg)
+前往 [Releases](https://github.com/Maple-Ling/WJPlayer/releases/latest) 下载最新版本：
 
+| 平台 | 文件 | 说明 |
+|---|---|---|
+| **Windows x64** | `WJPlayer_New-Windows-x64-1.0.8.zip` | 解压后运行 `无界影视.exe` |
+| **Android 手机** | `WJPlayer_New-Android-arm64-v8a-1.0.8.apk` | 64 位 ARM 手机（Android 7.0+） |
+| **Android TV / 盒子** | `WJPlayer_New-Android-armeabi-v7a-1.0.8.apk` | 32 位 ARM 设备（TV / 投影 / 盒子） |
+
+应用内「设置 → 更新」可检查新版本并直接下载对应安装包。
+
+---
 
 ## 功能特性
 
-- **双协议支持**：Emby（含隐藏库过滤、媒体源/版本选择）与飞牛 fnOS（顶层剧集/分集、多线路）
-- **跨服务器聚合**：详情页/播放器聚合按钮检索所有服务器的同媒体资源，点击即播（保持同集同进度）
-- **智能检索**：标题主干规范化 + 多候选兜底，兼容「带后缀/副标题/无集号命名」的服务器差异
-- **播放内核**：ExoPlayer / MPV / MPV 原生，按资源自动优选（HDR/DV 自动切 MPV，DTS 自动切内核），内核切换保留字幕/音轨选择
-- **音轨策略**：按内核自动选轨（ExoPlayer 兼容优先可解码，MPV 音质优先），详情页/播放器菜单同步
-- **弹幕**：多平台来源（B 站 / 腾讯 / 爱奇艺 / 优酷 / 弹弹Play），滚动/顶部/底部/逆向全类型渲染，轨道冻结 + 分区防重叠闪烁
-- **观看历史**：跨服务器续播、继续观看、观看记录回传
-- **影视聚合**：Discover 多源（TMDB/豆瓣/IMDb）浏览、排行榜、推荐
-- **播放体验**：手势亮度/音量/进度（基于系统真实值）、全屏无死角点击、长按倍速、双击快进/暂停、睡眠定时、Anime4K 超分
+- **多服务器管理**：添加 / 编辑 / 线路切换 / 拖拽排序 / 批量删除
+- **多协议支持**：Emby、飞牛 fnOS、Plex（OAuth 登录）、Jellyfin
+- **跨服务器聚合**：详情页 / 播放器聚合按钮检索所有服务器的同媒体资源，点击即播（保持同集同进度）
+- **多版本切换**：同片多画质 / 多来源（Emby 多 MediaSources、飞牛 / Plex 同名归并），起播前选版本
+- **发现页**：豆瓣、TMDB、IMDb 分类榜单，分页 + 持久化缓存
+- **聚合搜索**：数据源 + 服务器分组，保留搜索历史
+- **媒体详情页**：服务器数据为主，发现源补充演职与推荐
+- **双播放引擎**：ExoPlayer（默认，按剧/片记忆）+ MPV，播放器内可切换
+- **播放器交互**：5 区双击手势、10 秒自动隐藏、锁定、选集蒙版
+- **弹幕**：多平台来源，滚动 / 顶部 / 底部 / 逆向全类型渲染，轨道冻结 + 分区防重叠
+- **播放历史**：SQLite 持久化，进度恢复与续播记忆
+- **本地视频**：扫描、目录遍历、直接播放；支持 SMB / SFTP / FTP / WebDAV 挂载
+- **个性化**：主题、引擎、字幕、弹幕、导航栏自定义
 
-## 平台边界
+---
 
-本仓库只支持：
+## 平台支持
 
-- Android 手机
-- ABI：`arm64-v8a`
-- 最低系统：Android 7.0（API 24）
-- Application ID：`com.mapleling.wjplayer`
-- 桌面启动器显示名：**无界影视**
+| 平台 | 播放引擎 | 备注 |
+|---|---|---|
+| Android 手机 | ExoPlayer（默认，按剧/片记忆）/ MPV | arm64-v8a，Android 7.0+ |
+| Android TV / 盒子 | 同上 | armeabi-v7a，遥控器焦点体系 |
+| Windows | MPV | x64，纹理渲染路径 |
 
-本仓库不包含、不构建：Android TV、`armeabi-v7a`、x86/x86_64、Windows、Linux、macOS、iOS、Web、Tauri 或边缘服务。
+### 版本要求
 
-## 构建
+- Android 7.0（API 24）及以上
+- Windows 10 x64 及以上
 
-项目使用 Flutter `3.44.2`、Java `17`、Android compileSdk `36`。推荐直接使用 GitHub Actions：
+---
 
-1. 打开 **Actions → Android ARM64**。
-2. 选择 **Run workflow**。
-3. 构建成功后下载 `WJPlayer-Android-arm64-v8a` Artifact。
+## 服务器配置
 
-标准 x64 Linux 构建机也可执行：
-
-```sh
-flutter pub get
-flutter build apk \
-  --release \
-  --target-platform android-arm64
-```
-
-Gradle 中固定了 `arm64-v8a` ABI 过滤；CI 还会解包 APK 验证，出现任何其他 ABI 即构建失败。
-
-### 可选 GitHub Actions Secrets
-
-| Secret | 用途 |
+| 类型 | 说明 |
 |---|---|
-| `ANDROID_KEYSTORE_BASE64` | 发布签名文件的 Base64 |
-| `ANDROID_KEYSTORE_PASSWORD` | KeyStore 密码 |
-| `ANDROID_KEY_ALIAS` | Key Alias |
-| `ANDROID_KEY_PASSWORD` | Key 密码 |
-| `DANDANPLAY_APP_ID` | 弹弹play API ID |
-| `DANDANPLAY_APP_SECRET` | 弹弹play API Secret |
-| `TMDB_API_KEY` | TMDB API Key |
+| FnOS | 飞牛影视，HTTP API + 签名认证 |
+| Emby | Emby Server |
+| Plex | Plex Media Server，支持 OAuth 登录 |
+| Jellyfin | Jellyfin Server |
 
-未配置发布签名时，Gradle 会回退到 debug 签名，仅适合测试安装，不能作为长期覆盖升级签名。
+添加步骤：
 
-## 发布
+1. 打开应用 → 影视 tab
+2. 点击右上角加号 → 选择服务器类型
+3. 填写名称 / 用户名 / 密码 / 线路地址（可配置多条线路）
+4. 登录保存
 
-推送 `v*` Tag（如 `v1.0.0`）会在构建通过后创建 GitHub Release，并上传：
+---
 
-- ARM64 APK
-- SHA-256 校验文件
+## 播放器交互
 
-应用内「检查更新」读取 GitHub 最新 Release；正式版（非 Pre-release）发布后，已安装版本即可检测并升级。
+- 屏幕 5 区手势：左 1/5 双击快退 10 秒，右 1/5 双击快进 10 秒，中间 3/5 双击播放 / 暂停
+- UI 10 秒无操作自动隐藏，点击切换
+- 锁定按钮切换锁定态
+- 集数选择为独立蒙版弹层
+- Windows 端快捷键：`Enter` 全屏、`Space` 播放/暂停、`←/→` 快退/快进、`↑/↓` 音量
+
+---
+
+## 更新日志
+
+### v1.0.8（2026-12-18）
+
+**Windows**
+- **vsync 主动驱动渲染**：按显示器刷新率固定节拍渲染 + mpv 插值，消除 144Hz 屏上 60fps / 25fps 内容的 judder（帧间隔标准差 1.89ms → 0.52ms，-72%）
+- **双击判定窗口 150ms → 300ms**：与 Android 端手感统一，慢速双击也能触发播放 / 暂停
+- **libmpv-2.dll 精简至 59.3MB**（原 98.2MB，-40%）：去掉编码器与外围库，解码器保持全量
+
+**通用**
+- **修复跨设备续播定位**：电脑上打开手机看过的剧，剧集栏正确高亮最近观看的那一集（此前总高亮第一集）
+- **新增检查更新功能**：设置 → 更新，可检查并下载对应平台的新版本
+
+---
 
 ## 隐私
 
-本二创版本默认不连接上游 Sentry，不发送第三方遥测。崩溃信息仅保存在本地日志和 Android 系统退出诊断中。
+本应用不收集、不上传任何个人数据。所有播放记录、配置均保存在本地；仅访问用户自己配置的媒体服务器地址。
 
 ## 内容声明
 
-WJPlayer 仅是媒体服务器客户端/播放器，不提供、不存储、不托管和不分发影视资源。用户应仅连接其合法拥有或获授权使用的媒体服务。
+WJPlayer 仅是媒体服务器客户端 / 播放器，**不提供、不存储、不托管、不分发**任何影视资源。用户应仅连接其合法拥有或获授权使用的媒体服务。
 
-## 来源与许可
+---
 
-本项目基于 [`zzzwannasleep/LinPlayer`](https://github.com/zzzwannasleep/LinPlayer) 的 Tag `v1.0.0-build557-pre` 二次开发：
+## 许可与来源
 
-- 上游提交：`134becf8793926f828d2c1bd417f3c0b9068abcd`
-- 主要修改：Android 手机端裁剪、ARM64-only、品牌迁移、图标替换、独立 CI/CD、遥测隔离、Emby+飞牛双协议、跨服务器聚合播放、多平台弹幕、播放内核与音轨策略等
+本项目为闭源软件。第三方组件许可证与 LGPL 履约说明：
 
-项目继续遵循 [GNU Affero General Public License v3.0](LICENSE)。详细来源记录见 [NOTICE.md](NOTICE.md)。
+- **ExoPlayer / Media3**：Apache-2.0
+- **MPV / libmpv**：LGPL-2.1，动态链接分发（运行时从外部加载 `libmpv-2.dll` / `libmpv.so`，符合 LGPL 弱传染条款）
+- **ANGLE**：BSD-3
+- **FFmpeg**：LGPL-2.1（仅解码器，无 GPL 组件）
+
+> 本项目不含任何 GPL / GPLv3 组件，不包含 x264 / x265 等 GPL 编码器。
