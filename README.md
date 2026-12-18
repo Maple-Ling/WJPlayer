@@ -12,7 +12,8 @@
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| **Windows x64** | `WJPlayer_New-Windows-x64-1.0.8.zip` | 解压后运行 `无界影视.exe` |
+| **Windows x64（安装版，推荐）** | `WJPlayer_Setup-1.0.8.exe` | 双击安装，自动创建快捷方式与卸载项 |
+| **Windows x64（绿色版）** | `WJPlayer_New-Windows-x64-1.0.8.zip` | 解压到 `WJPlayer_New-Windows-x64\` 后运行 `无界影视.exe` |
 | **Android 手机** | `WJPlayer_New-Android-arm64-v8a-1.0.8.apk` | 64 位 ARM 手机（Android 7.0+） |
 | **Android TV / 盒子** | `WJPlayer_New-Android-armeabi-v7a-1.0.8.apk` | 32 位 ARM 设备（TV / 投影 / 盒子） |
 
